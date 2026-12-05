@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Surpin</string>
+    <string name="home">Inicio</string><string name="products">Productos</string><string name="sales">Ventas</string><string name="reports">Reportes</string><string name="settings">Ajustes</string>
+    <string name="home_title">Tu almacén, en orden</string><string name="home_description">Inventario y ventas en un solo lugar.</string>
+    <string name="coming_soon">Esta sección estará disponible en una próxima etapa.</string>
+    <string name="logo_description">Logotipo de Surpin</string>
+</resources>

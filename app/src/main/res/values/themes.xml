@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.Surpin" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:windowLightStatusBar">true</item><item name="android:statusBarColor">#F4F8FC</item><item name="android:navigationBarColor">#F4F8FC</item></style>
+    <style name="Theme.Surpin.Starting" parent="Theme.SplashScreen"><item name="windowSplashScreenBackground">#F4F8FC</item><item name="windowSplashScreenAnimatedIcon">@drawable/ic_surpin</item><item name="postSplashScreenTheme">@style/Theme.Surpin</item></style>
+</resources>

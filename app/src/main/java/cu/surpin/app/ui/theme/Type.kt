@@ -1,0 +1,15 @@
+package cu.surpin.app.ui.theme
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import cu.surpin.app.R
+val Geist = FontFamily(Font(R.font.geist_regular, FontWeight.Normal), Font(R.font.geist_bold, FontWeight.Bold))
+private val base = Typography()
+val SurpinTypography = Typography(
+    displayLarge = base.displayLarge.copy(fontFamily = Geist), displayMedium = base.displayMedium.copy(fontFamily = Geist), displaySmall = base.displaySmall.copy(fontFamily = Geist),
+    headlineLarge = base.headlineLarge.copy(fontFamily = Geist), headlineMedium = base.headlineMedium.copy(fontFamily = Geist), headlineSmall = base.headlineSmall.copy(fontFamily = Geist),
+    titleLarge = base.titleLarge.copy(fontFamily = Geist), titleMedium = base.titleMedium.copy(fontFamily = Geist), titleSmall = base.titleSmall.copy(fontFamily = Geist),
+    bodyLarge = base.bodyLarge.copy(fontFamily = Geist), bodyMedium = base.bodyMedium.copy(fontFamily = Geist), bodySmall = base.bodySmall.copy(fontFamily = Geist),
+    labelLarge = base.labelLarge.copy(fontFamily = Geist), labelMedium = base.labelMedium.copy(fontFamily = Geist), labelSmall = base.labelSmall.copy(fontFamily = Geist)
+)
