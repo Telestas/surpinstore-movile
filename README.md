@@ -1,6 +1,6 @@
 # Surpin para Android
 
-Aplicación Android nativa para inventario y ventas, diseñada para funcionar sin conexión. La base local de la etapa 2 incluye Room, ajustes en DataStore y repositorios; las pantallas de productos, ventas, reportes y ajustes siguen siendo marcadores de posición.
+Aplicación Android nativa para inventario y ventas, diseñada para funcionar sin conexión. La base local de la etapa 2 incluye Room, ajustes en DataStore y repositorios; las pantallas de ventas, reportes y ajustes siguen en desarrollo. Productos y nomencladores ya tienen interfaz.
 
 ## Compilación
 
@@ -29,3 +29,5 @@ Los repositorios se exponen mediante interfaces de dominio; las entidades usan U
 ## Datos locales
 
 Room almacena las cantidades como enteros en milésimas de unidad y los precios como centavos por unidad; los subtotales se redondean al centavo con HALF_UP. Los movimientos guardan una cantidad con signo. El código de barras se normaliza eliminando espacios exteriores y tiene un índice único parcial entre productos activos. Las ventas y sus movimientos se registran o anulan de forma transaccional. Se inicializan unidades y categorías editables. DataStore conserva los ajustes; la tasa de cambio se guarda como decimal en texto. Room y DataStore proporcionan persistencia local; Robolectric y coroutines-test permiten verificar transacciones Room sin un dispositivo. No se configura migración destructiva: las migraciones posteriores deben ser explícitas.
+
+Las fotos de productos se guardan como JPEG comprimido en almacenamiento interno. CameraX y ML Kit Barcode Scanning incorporan el modelo de códigos a la aplicación para permitir el escaneo sin conexión; no requieren un servicio remoto. La captura de cámara usa la vista previa del proveedor de cámara del dispositivo.

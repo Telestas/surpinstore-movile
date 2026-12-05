@@ -7,6 +7,7 @@ import cu.surpin.app.ui.navigation.SurpinNavigation
 import cu.surpin.app.ui.theme.SurpinTheme
 import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint class MainActivity : ComponentActivity() {
+    @androidx.camera.core.ExperimentalGetImage
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)

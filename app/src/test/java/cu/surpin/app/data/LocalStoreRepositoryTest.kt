@@ -68,4 +68,11 @@ class LocalStoreRepositoryTest {
         assertTrue(repository.categories().first().any { it.id == category.id })
         assertTrue(repository.units().first().any { it.id == unit.id })
     }
+    @Test fun editingProductCannotChangeStockWithoutMovement() = runTest {
+        val product = product("edit", 3000)
+        repository.createProduct(product)
+        repository.updateProduct(product.copy(description = "Editado", stock = 9999))
+        assertEquals(3000L, repository.findByBarcode("edit")?.stock)
+        assertEquals(1, repository.movements(product.id).first().size)
+    }
 }

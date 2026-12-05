@@ -16,6 +16,7 @@ interface InventoryRepository {
     fun movements(productId: String): Flow<List<StockMovement>>
     suspend fun findByBarcode(barcode: String): Product?
     suspend fun createProduct(product: Product)
+    suspend fun updateProduct(product: Product)
     /** delta is signed and in thousandths; zero changes are rejected. */
     suspend fun changeStock(productId: String, delta: Long, type: MovementType, reason: String)
 }

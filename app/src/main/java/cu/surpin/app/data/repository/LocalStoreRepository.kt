@@ -49,6 +49,15 @@ import kotlinx.coroutines.flow.map
         require((type == MovementType.ENTRY && delta > 0) || (type == MovementType.LOSS && delta < 0) || type == MovementType.ADJUSTMENT)
         change(productId, delta, type, reason.trim(), null, System.currentTimeMillis())
     }
+    override suspend fun updateProduct(product: Product) = db.withTransaction {
+        val barcode = product.barcode.trim()
+        require(barcode.isNotEmpty() && product.description.isNotBlank())
+        require(product.minStock >= 0 && product.purchasePrice >= 0 && product.salePrice >= 0 && !product.isDeleted)
+        require(dao.byBarcode(barcode)?.id.let { it == null || it == product.id }) { "Código duplicado" }
+        require(dao.activeCategory(product.categoryId) == 1 && dao.activeUnit(product.unitId) == 1)
+        require(product.containerId == null || dao.activeContainer(product.containerId) == 1)
+        check(dao.updateProduct(product.id, barcode, product.description.trim(), product.unitId, product.categoryId, product.containerId, product.photoPath, product.purchasePrice, product.salePrice, product.minStock, System.currentTimeMillis()) == 1)
+    }
     override suspend fun completeSale(number: String, customerName: String?, paymentMethod: String, discount: Long, lines: List<SaleLine>): Sale = db.withTransaction {
         require(number.isNotBlank() && paymentMethod.isNotBlank() && lines.isNotEmpty())
         require(lines.all { it.quantity > 0 } && lines.map { it.productId }.toSet().size == lines.size)

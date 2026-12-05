@@ -18,11 +18,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import cu.surpin.app.R
 import cu.surpin.app.ui.catalog.CatalogScreen
+import cu.surpin.app.ui.products.ProductsScreen
 
 private enum class Destination(val route: String, @StringRes val label: Int, val icon: ImageVector) {
     Home("home", R.string.home, Icons.Default.Home), Products("products", R.string.products, Icons.Default.Inventory2),
     Sales("sales", R.string.sales, Icons.Default.ShoppingCart), Reports("reports", R.string.reports, Icons.Default.Assessment), Settings("settings", R.string.settings, Icons.Default.Settings)
 }
+@androidx.camera.core.ExperimentalGetImage
 @Composable fun SurpinNavigation() {
     val nav = rememberNavController()
     val current = nav.currentBackStackEntryAsState().value?.destination?.route
@@ -31,7 +33,7 @@ private enum class Destination(val route: String, @StringRes val label: Int, val
             icon = { Icon(item.icon, contentDescription = null) }, label = { Text(stringResource(item.label)) })
     } } }) { padding ->
         NavHost(navController = nav, startDestination = Destination.Home.route, modifier = Modifier.padding(padding)) {
-            Destination.entries.forEach { item -> composable(item.route) { DestinationScreen(item, onCatalogs = { nav.navigate("catalogs") }) } }
+            Destination.entries.forEach { item -> composable(item.route) { if (item == Destination.Products) ProductsScreen() else DestinationScreen(item, onCatalogs = { nav.navigate("catalogs") }) } }
             composable("catalogs") { CatalogScreen(onBack = { nav.popBackStack() }) }
         }
     }

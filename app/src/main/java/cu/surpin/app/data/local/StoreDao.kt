@@ -27,6 +27,8 @@ import kotlinx.coroutines.flow.Flow
     @Upsert suspend fun save(unit: UnitEntity)
     @Upsert suspend fun save(container: ContainerEntity)
     @Insert suspend fun insert(product: ProductEntity)
+    @Query("UPDATE products SET barcode = :barcode, description = :description, unitId = :unitId, categoryId = :categoryId, containerId = :containerId, photoPath = :photoPath, purchasePrice = :purchasePrice, salePrice = :salePrice, minStock = :minStock, updatedAt = :now WHERE id = :id AND isDeleted = 0")
+    suspend fun updateProduct(id: String, barcode: String, description: String, unitId: String, categoryId: String, containerId: String?, photoPath: String?, purchasePrice: Long, salePrice: Long, minStock: Long, now: Long): Int
     @Insert suspend fun insert(movement: MovementEntity)
     @Insert suspend fun insert(sale: SaleEntity)
     @Insert suspend fun insert(item: SaleItemEntity)
