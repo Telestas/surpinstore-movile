@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.camera.view)
     implementation(libs.barcode.scanning)
     implementation(libs.gson)
+    implementation(libs.work.runtime)
     kapt(libs.hilt.compiler)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

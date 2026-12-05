@@ -1,6 +1,8 @@
 package cu.surpin.app.ui.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import android.content.Intent
+import android.provider.Settings as AndroidSettings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -21,10 +23,13 @@ import kotlinx.coroutines.launch
 
 @Composable fun SettingsScreen(onCatalogs: () -> Unit, onBackups: () -> Unit, vm: SettingsViewModel = hiltViewModel()) {
     val state by vm.state.collectAsState(); val error by vm.error.collectAsState(); val saved by vm.saved.collectAsState(); val invalid by vm.invalid.collectAsState()
+    val context = LocalContext.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineSmall)
         Button(onClick = onCatalogs, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.catalogs)) }
         OutlinedButton(onClick = onBackups, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.backup_access)) }
+        Text(stringResource(R.string.update_notification_description), style = MaterialTheme.typography.bodyMedium)
+        OutlinedButton(onClick = { context.startActivity(Intent(AndroidSettings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(AndroidSettings.EXTRA_APP_PACKAGE, context.packageName)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.update_notification_settings)) }
         when { state.loading -> { CircularProgressIndicator(); Text(stringResource(R.string.data_is_loading)) }; state.error -> Text(stringResource(R.string.settings_error), color = MaterialTheme.colorScheme.error); state.settings != null -> SettingsForm(state.settings, invalid, vm::save) }
     }
     if (error || saved) AlertDialog(onDismissRequest = vm::dismiss, text = { Text(stringResource(if (error) R.string.settings_error else R.string.settings_saved)) }, confirmButton = { TextButton(onClick = vm::dismiss) { Text(stringResource(android.R.string.ok)) } })

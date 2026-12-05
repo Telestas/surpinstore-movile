@@ -20,7 +20,7 @@ El paquete `cu.surpin.app` contiene la aplicación Hilt, la actividad y `ui/navi
 
 ## Identidad y decisiones
 
-Se usan azul `#073B8C`, rojo `#E52432`, fondo `#F4F8FC`, tinta `#14243A` y blanco, tomados de `branding/`. Geist se incluye localmente para la interfaz; el logo Surpin proviene del PNG de marca y su símbolo se usa en el icono y splash. El tema claro sigue el frontend. El rojo se usa como color de error tal como define el frontend; éxito y advertencia se definirán cuando se necesiten. Identificador provisional: `cu.surpin.app`. No hay conexión ni permisos de internet.
+Se usan azul `#073B8C`, rojo `#E52432`, fondo `#F4F8FC`, tinta `#14243A` y blanco, tomados de `branding/`. Geist se incluye localmente para la interfaz; el logo Surpin proviene del PNG de marca y su símbolo se usa en el icono y splash. El tema claro sigue el frontend. El rojo se usa como color de error tal como define el frontend; éxito y advertencia se definirán cuando se necesiten. Identificador provisional: `cu.surpin.app`. El inventario y las ventas funcionan sin conexión; la comprobación opcional de actualizaciones utiliza internet.
 
 ## Sincronización futura
 
@@ -39,3 +39,7 @@ Las ventas muestran carrito e historial, permiten anular y generan un PDF compar
 El respaldo JSON de versión 1 incluye datos, ajustes y fotos como base64; su tamaño máximo de importación es 50 MB y cada imagen admite hasta 8 MB. Al reemplazar, se muestran los conteos y se solicita confirmación. Al combinar se conservan los ajustes actuales y se rechazan registros compartidos con diferencias, códigos duplicados o movimientos que no cuadren con el inventario. Room restaura las tablas en una transacción; DataStore es un almacenamiento separado, por lo que ante un fallo excepcional al confirmar la transacción después de guardar ajustes se deberá restaurar de nuevo. El CSV se exporta en UTF-8 con BOM, separador punto y coma y protección frente a fórmulas en hojas de cálculo. Gson se usa para el formato JSON.
 
 El dashboard calcula el valor del inventario a precio de compra y las ventas completadas del día según la zona horaria del teléfono. El umbral global de existencias bajas se compara con el mínimo de cada producto y se aplica el mayor de ambos. La moneda y la tasa de cambio se guardan en ajustes; la tasa es informativa y no realiza conversiones automáticas.
+
+## Actualizaciones
+
+WorkManager consulta la última release pública de GitHub al abrir la aplicación y aproximadamente cada 24 horas cuando hay conexión. Android puede retrasar la ejecución para ahorrar batería. La comprobación solo descarga metadatos, exige una versión estable posterior y el APK esperado, y no interfiere con el trabajo sin conexión. La primera vez, Android 13 o posterior solicita permiso para notificaciones; se puede cambiar en Ajustes → Notificaciones de actualizaciones. El aviso abre la página oficial de descarga, donde el usuario descarga e instala el APK manualmente. La disponibilidad depende del acceso a GitHub y al sitio desde la conexión del dispositivo. WorkManager se usa para programar el trabajo de manera compatible con las restricciones de batería.
