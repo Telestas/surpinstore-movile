@@ -10,6 +10,7 @@ import cu.surpin.app.data.backup.ImportMode
 import cu.surpin.app.data.backup.ProductCsv
 import cu.surpin.app.domain.repository.CatalogRepository
 import cu.surpin.app.domain.repository.InventoryRepository
+import cu.surpin.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -19,8 +20,8 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@HiltViewModel class ReportsViewModel @Inject constructor(@ApplicationContext private val context: Context, private val backup: BackupRepository, inventory: InventoryRepository, catalog: CatalogRepository) : ViewModel() {
-    val data = combine(inventory.products(), catalog.categories(), catalog.units()) { products, categories, units -> ReportData(products, categories, units, false, false) }.catch { emit(ReportData(loading = false, error = true)) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ReportData())
+@HiltViewModel class ReportsViewModel @Inject constructor(@ApplicationContext private val context: Context, private val backup: BackupRepository, inventory: InventoryRepository, catalog: CatalogRepository, settings: SettingsRepository) : ViewModel() {
+    val data = combine(inventory.products(), catalog.categories(), catalog.units(), settings.settings()) { products, categories, units, config -> ReportData(products, categories, units, config.lowStockThreshold, false, false) }.catch { emit(ReportData(loading = false, error = true)) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ReportData())
     private val _preview = MutableStateFlow<Backup?>(null); val preview = _preview.asStateFlow()
     private val _busy = MutableStateFlow(false); val busy = _busy.asStateFlow()
     private val _error = MutableStateFlow(false); val error = _error.asStateFlow()
@@ -42,4 +43,4 @@ import kotlinx.coroutines.withContext
     fun import(mode: ImportMode) { val item = _preview.value ?: return; work { backup.import(item, mode); _preview.value = null; _success.value = true } }
     private suspend fun write(uri: Uri, value: String) = withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(uri, "wt").use { stream -> requireNotNull(stream); stream.write(value.toByteArray(Charsets.UTF_8)) } }
 }
-data class ReportData(val products: List<cu.surpin.app.domain.model.Product> = emptyList(), val categories: List<cu.surpin.app.domain.model.Category> = emptyList(), val units: List<cu.surpin.app.domain.model.UnitOfMeasure> = emptyList(), val loading: Boolean = true, val error: Boolean = false)
+data class ReportData(val products: List<cu.surpin.app.domain.model.Product> = emptyList(), val categories: List<cu.surpin.app.domain.model.Category> = emptyList(), val units: List<cu.surpin.app.domain.model.UnitOfMeasure> = emptyList(), val threshold: Long = 0, val loading: Boolean = true, val error: Boolean = false)

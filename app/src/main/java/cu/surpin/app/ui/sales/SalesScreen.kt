@@ -24,10 +24,10 @@ import java.util.Date
 import kotlinx.coroutines.launch
 
 @androidx.camera.core.ExperimentalGetImage
-@Composable fun SalesScreen(vm: SalesViewModel = hiltViewModel()) {
+@Composable fun SalesScreen(initialNew: Boolean = false, vm: SalesViewModel = hiltViewModel()) {
     val products by vm.products.collectAsState(); val history by vm.history.collectAsState(); val cart by vm.cart.collectAsState(); val id by vm.saleId.collectAsState(); val items by vm.items.collectAsState(); val settings by vm.settings.collectAsState(); val error by vm.error.collectAsState(); val invalid by vm.invalid.collectAsState(); val missing by vm.missing.collectAsState()
     val busy by vm.busy.collectAsState()
-    var mode by remember { mutableStateOf("home") }; var query by remember { mutableStateOf("") }; var scan by remember { mutableStateOf(false) }; var customer by remember { mutableStateOf("") }; var payment by remember { mutableStateOf("") }; var discount by remember { mutableStateOf("0") }; var confirmCancel by remember { mutableStateOf(false) }; var invoiceError by remember { mutableStateOf(false) }; var dateFrom by remember { mutableStateOf("") }; var dateTo by remember { mutableStateOf("") }
+    var mode by remember { mutableStateOf(if (initialNew) "cart" else "home") }; var query by remember { mutableStateOf("") }; var scan by remember { mutableStateOf(false) }; var customer by remember { mutableStateOf("") }; var payment by remember { mutableStateOf("") }; var discount by remember { mutableStateOf("0") }; var confirmCancel by remember { mutableStateOf(false) }; var invoiceError by remember { mutableStateOf(false) }; var dateFrom by remember { mutableStateOf("") }; var dateTo by remember { mutableStateOf("") }
     val context = LocalContext.current; val scope = rememberCoroutineScope(); val sale = history.firstOrNull { it.id == id }
     if (scan) { BarcodeScanner(onResult = { scan = false; vm.addCode(it) }, onBack = { scan = false }); return }
     if (sale != null && mode == "detail") {

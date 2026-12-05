@@ -19,7 +19,7 @@ import cu.surpin.app.ui.products.ProductViewModel
 @Composable fun ReportsScreen(vm: ReportsViewModel = hiltViewModel()) {
     val data by vm.data.collectAsState(); val preview by vm.preview.collectAsState(); val busy by vm.busy.collectAsState(); val error by vm.error.collectAsState(); val success by vm.success.collectAsState()
     var showReport by remember { mutableStateOf(false) }; var category by remember { mutableStateOf("") }; var filter by remember { mutableIntStateOf(0) }; var replaceConfirm by remember { mutableStateOf(false) }
-    val selected = data.products.filter { (category.isEmpty() || it.categoryId == category) && when (filter) { 1 -> it.stock <= it.minStock; 2 -> it.stock == 0L; else -> true } }
+    val selected = data.products.filter { (category.isEmpty() || it.categoryId == category) && when (filter) { 1 -> it.stock <= maxOf(it.minStock, data.threshold); 2 -> it.stock == 0L; else -> true } }
     val createJson = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> if (uri != null) vm.exportBackup(uri) }
     val createCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> if (uri != null) vm.exportCsv(uri, selected) }
     val openJson = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.load(uri) }

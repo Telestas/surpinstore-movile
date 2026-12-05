@@ -1,6 +1,6 @@
 # Surpin para Android
 
-Aplicación Android nativa para inventario y ventas, diseñada para funcionar sin conexión. La base local de la etapa 2 incluye Room, ajustes en DataStore y repositorios; la pantalla de ajustes y el dashboard siguen en desarrollo. Productos, nomencladores, ventas y reportes ya tienen interfaz.
+Aplicación Android nativa para inventario y ventas, diseñada para funcionar sin conexión. La aplicación incluye inventario, nomencladores, ventas, reportes, respaldos, dashboard y ajustes con almacenamiento local.
 
 ## Compilación
 
@@ -37,3 +37,5 @@ Las ventas muestran carrito e historial, permiten anular y generan un PDF compar
 ## Respaldos y reportes
 
 El respaldo JSON de versión 1 incluye datos, ajustes y fotos como base64; su tamaño máximo de importación es 50 MB y cada imagen admite hasta 8 MB. Al reemplazar, se muestran los conteos y se solicita confirmación. Al combinar se conservan los ajustes actuales y se rechazan registros compartidos con diferencias, códigos duplicados o movimientos que no cuadren con el inventario. Room restaura las tablas en una transacción; DataStore es un almacenamiento separado, por lo que ante un fallo excepcional al confirmar la transacción después de guardar ajustes se deberá restaurar de nuevo. El CSV se exporta en UTF-8 con BOM, separador punto y coma y protección frente a fórmulas en hojas de cálculo. Gson se usa para el formato JSON.
+
+El dashboard calcula el valor del inventario a precio de compra y las ventas completadas del día según la zona horaria del teléfono. El umbral global de existencias bajas se compara con el mínimo de cada producto y se aplica el mayor de ambos. La moneda y la tasa de cambio se guardan en ajustes; la tasa es informativa y no realiza conversiones automáticas.

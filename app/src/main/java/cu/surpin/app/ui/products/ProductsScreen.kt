@@ -25,7 +25,8 @@ import java.text.DateFormat
 import java.util.Date
 
 @androidx.camera.core.ExperimentalGetImage
-@Composable fun ProductsScreen(vm: ProductViewModel = hiltViewModel()) {
+@Composable fun ProductsScreen(initialNew: Boolean = false, vm: ProductViewModel = hiltViewModel()) {
+    LaunchedEffect(initialNew) { if (initialNew) vm.edit() }
     val data by vm.data.collectAsState(); val form by vm.form.collectAsState(); val duplicate by vm.duplicate.collectAsState(); val selected by vm.selected.collectAsState(); val invalid by vm.invalid.collectAsState(); val error by vm.error.collectAsState(); val movements by vm.movements.collectAsState()
     val currentForm = form
     var scan by remember { mutableStateOf(false) }; var query by remember { mutableStateOf("") }; var filter by remember { mutableStateOf("") }; var adjusting by remember { mutableStateOf(false) }
@@ -40,7 +41,7 @@ import java.util.Date
             Text(product.description, style = MaterialTheme.typography.headlineSmall)
             Text(product.barcode)
             Text(stringResource(R.string.stock_value, ProductViewModel.decimal(product.stock, 3)))
-            if (product.stock <= product.minStock) Text(stringResource(R.string.low_stock), color = MaterialTheme.colorScheme.error)
+            if (product.stock <= maxOf(product.minStock, data.threshold)) Text(stringResource(R.string.low_stock), color = MaterialTheme.colorScheme.error)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Button(onClick = { vm.edit(product) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.edit)) }; OutlinedButton(onClick = { adjusting = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.adjust_stock)) } }
             Text(stringResource(R.string.movement_history), style = MaterialTheme.typography.titleLarge)
             if (movements.isEmpty()) Text(stringResource(R.string.no_movements))
@@ -54,7 +55,7 @@ import java.util.Date
             when { data.loading -> CircularProgressIndicator(); data.error -> Text(stringResource(R.string.catalog_error)); else -> {
                 val filtered = data.products.filter { (filter.isBlank() || it.categoryId == filter) && (it.description.contains(query, true) || it.barcode.contains(query, true)) }
                 if (filtered.isEmpty()) Text(stringResource(R.string.no_products))
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) { items(filtered, key = { it.id }) { item -> Card(onClick = { vm.showProduct(item.id) }, modifier = Modifier.fillMaxWidth()) { Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { ProductPhoto(item.photoPath, Modifier.size(64.dp)); Column { Text(item.description, style = MaterialTheme.typography.titleMedium); Text(stringResource(R.string.stock_value, ProductViewModel.decimal(item.stock, 3))); if (item.stock <= item.minStock) Text(stringResource(R.string.low_stock), color = MaterialTheme.colorScheme.error) } } } } }
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) { items(filtered, key = { it.id }) { item -> Card(onClick = { vm.showProduct(item.id) }, modifier = Modifier.fillMaxWidth()) { Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { ProductPhoto(item.photoPath, Modifier.size(64.dp)); Column { Text(item.description, style = MaterialTheme.typography.titleMedium); Text(stringResource(R.string.stock_value, ProductViewModel.decimal(item.stock, 3))); if (item.stock <= maxOf(item.minStock, data.threshold)) Text(stringResource(R.string.low_stock), color = MaterialTheme.colorScheme.error) } } } } }
             } }
         }
     }

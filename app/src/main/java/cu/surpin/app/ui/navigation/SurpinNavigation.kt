@@ -21,6 +21,8 @@ import cu.surpin.app.ui.catalog.CatalogScreen
 import cu.surpin.app.ui.products.ProductsScreen
 import cu.surpin.app.ui.sales.SalesScreen
 import cu.surpin.app.ui.reports.ReportsScreen
+import cu.surpin.app.ui.home.HomeScreen
+import cu.surpin.app.ui.settings.SettingsScreen
 
 private enum class Destination(val route: String, @StringRes val label: Int, val icon: ImageVector) {
     Home("home", R.string.home, Icons.Default.Home), Products("products", R.string.products, Icons.Default.Inventory2),
@@ -35,27 +37,10 @@ private enum class Destination(val route: String, @StringRes val label: Int, val
             icon = { Icon(item.icon, contentDescription = null) }, label = { Text(stringResource(item.label)) })
     } } }) { padding ->
         NavHost(navController = nav, startDestination = Destination.Home.route, modifier = Modifier.padding(padding)) {
-            Destination.entries.forEach { item -> composable(item.route) { when (item) { Destination.Products -> ProductsScreen(); Destination.Sales -> SalesScreen(); Destination.Reports -> ReportsScreen(); else -> DestinationScreen(item, onCatalogs = { nav.navigate("catalogs") }) } } }
+            Destination.entries.forEach { item -> composable(item.route) { when (item) { Destination.Home -> HomeScreen(onNewProduct = { nav.navigate("new_product") }, onSell = { nav.navigate("new_sale") }, onReports = { nav.navigate("reports") }); Destination.Products -> ProductsScreen(); Destination.Sales -> SalesScreen(); Destination.Reports -> ReportsScreen(); Destination.Settings -> SettingsScreen(onCatalogs = { nav.navigate("catalogs") }, onBackups = { nav.navigate("reports") }) } } }
+            composable("new_product") { ProductsScreen(initialNew = true) }
+            composable("new_sale") { SalesScreen(initialNew = true) }
             composable("catalogs") { CatalogScreen(onBack = { nav.popBackStack() }) }
-        }
-    }
-}
-@Composable private fun DestinationScreen(destination: Destination, onCatalogs: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        if (destination == Destination.Home) {
-            Image(painterResource(R.drawable.surpin_logo), contentDescription = stringResource(R.string.logo_description), modifier = Modifier.fillMaxWidth(0.7f).height(140.dp))
-            Text(stringResource(R.string.home_title), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.home_description), style = MaterialTheme.typography.bodyLarge)
-        } else if (destination == Destination.Settings) {
-            Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(20.dp))
-            Button(onClick = onCatalogs, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(stringResource(R.string.catalogs)) }
-            Text(stringResource(R.string.catalogs_description), modifier = Modifier.padding(top = 8.dp))
-        } else {
-            Text(stringResource(destination.label), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

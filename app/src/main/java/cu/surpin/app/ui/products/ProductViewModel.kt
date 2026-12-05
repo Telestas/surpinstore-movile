@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import cu.surpin.app.domain.model.*
 import cu.surpin.app.domain.repository.CatalogRepository
 import cu.surpin.app.domain.repository.InventoryRepository
+import cu.surpin.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.math.BigDecimal
 import javax.inject.Inject
@@ -15,9 +16,9 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
 data class ProductForm(val original: Product? = null, val barcode: String = "", val description: String = "", val quantity: String = "0", val purchase: String = "0", val sale: String = "0", val minStock: String = "0", val categoryId: String = "", val unitId: String = "", val containerId: String? = null, val photoPath: String? = null)
-data class ProductLists(val products: List<Product> = emptyList(), val categories: List<Category> = emptyList(), val units: List<UnitOfMeasure> = emptyList(), val containers: List<Container> = emptyList(), val loading: Boolean = true, val error: Boolean = false)
-@HiltViewModel class ProductViewModel @Inject constructor(private val inventory: InventoryRepository, catalog: CatalogRepository) : ViewModel() {
-    val data = combine(inventory.products(), catalog.categories(), catalog.units(), catalog.containers()) { products, categories, units, containers -> ProductLists(products, categories, units, containers, false) }.catch { emit(ProductLists(loading = false, error = true)) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ProductLists())
+data class ProductLists(val products: List<Product> = emptyList(), val categories: List<Category> = emptyList(), val units: List<UnitOfMeasure> = emptyList(), val containers: List<Container> = emptyList(), val threshold: Long = 0, val loading: Boolean = true, val error: Boolean = false)
+@HiltViewModel class ProductViewModel @Inject constructor(private val inventory: InventoryRepository, catalog: CatalogRepository, settings: SettingsRepository) : ViewModel() {
+    val data = combine(inventory.products(), catalog.categories(), catalog.units(), catalog.containers(), settings.settings()) { products, categories, units, containers, config -> ProductLists(products, categories, units, containers, config.lowStockThreshold, false) }.catch { emit(ProductLists(loading = false, error = true)) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ProductLists())
     private val _form = MutableStateFlow<ProductForm?>(null); val form = _form.asStateFlow()
     private val _duplicate = MutableStateFlow<Product?>(null); val duplicate = _duplicate.asStateFlow()
     private val _error = MutableStateFlow(false); val error = _error.asStateFlow()
