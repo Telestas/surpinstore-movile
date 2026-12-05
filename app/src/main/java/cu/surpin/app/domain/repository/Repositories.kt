@@ -22,6 +22,7 @@ interface InventoryRepository {
 }
 interface SalesRepository {
     fun sales(): Flow<List<Sale>>
+    fun saleItems(saleId: String): Flow<List<SaleItem>>
     suspend fun completeSale(number: String, customerName: String?, paymentMethod: String, discount: Long, lines: List<SaleLine>): Sale
     suspend fun cancelSale(saleId: String)
 }

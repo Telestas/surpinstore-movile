@@ -42,6 +42,7 @@ class LocalStoreRepositoryTest {
         repository.createProduct(product)
         val sale = repository.completeSale("V-1", null, "Efectivo", 50, listOf(SaleLine(product.id, 2000)))
         assertEquals(350L, sale.total)
+        assertEquals(400L, repository.saleItems(sale.id).first().single().subtotal)
         assertEquals(3000L, repository.findByBarcode("456")?.stock)
         repository.cancelSale(sale.id)
         assertEquals(5000L, repository.findByBarcode("456")?.stock)

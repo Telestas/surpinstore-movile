@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.Flow
     @Query("SELECT * FROM products WHERE id = :id AND isDeleted = 0") suspend fun product(id: String): ProductEntity?
     @Query("SELECT * FROM sales WHERE id = :id AND isDeleted = 0") suspend fun sale(id: String): SaleEntity?
     @Query("SELECT * FROM sale_items WHERE saleId = :id AND isDeleted = 0") suspend fun saleItems(id: String): List<SaleItemEntity>
+    @Query("SELECT * FROM sale_items WHERE saleId = :id AND isDeleted = 0") fun observeSaleItems(id: String): Flow<List<SaleItemEntity>>
     @Query("SELECT COUNT(*) FROM products WHERE isDeleted = 0 AND categoryId = :id") suspend fun categoryUses(id: String): Int
     @Query("SELECT COUNT(*) FROM products WHERE isDeleted = 0 AND unitId = :id") suspend fun unitUses(id: String): Int
     @Query("SELECT COUNT(*) FROM products WHERE isDeleted = 0 AND containerId = :id") suspend fun containerUses(id: String): Int

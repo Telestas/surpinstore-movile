@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.map
     override fun products() = dao.products().map { list -> list.map { it.toDomain() } }
     override fun movements(productId: String) = dao.movements(productId).map { list -> list.map { StockMovement(it.id, it.productId, MovementType.valueOf(it.type), it.quantity, it.reason, it.referenceId, it.date, it.createdAt, it.updatedAt, it.isDeleted) } }
     override fun sales() = dao.sales().map { list -> list.map { it.toDomain() } }
+    override fun saleItems(saleId: String) = dao.observeSaleItems(saleId).map { list -> list.map { SaleItem(it.id, it.saleId, it.productId, it.quantity, it.unitPrice, it.subtotal, it.createdAt, it.updatedAt, it.isDeleted) } }
     override suspend fun findByBarcode(barcode: String) = dao.byBarcode(barcode.trim())?.toDomain()
 
     override suspend fun saveCategory(category: Category) = db.withTransaction {
