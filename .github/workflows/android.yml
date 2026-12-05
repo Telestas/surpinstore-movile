@@ -28,6 +28,18 @@ jobs:
             echo 'La etiqueta debe apuntar al commit actual de main.' >&2
             exit 1
           fi
+          IFS=. read -r major minor patch <<< "${GITHUB_REF_NAME#v}"
+          if (( ${#major} > 4 || ${#minor} > 3 || ${#patch} > 3 || 10#$major > 2099 || 10#$minor > 999 || 10#$patch > 999 )); then
+            echo 'La versión excede los límites de versionCode.' >&2
+            exit 1
+          fi
+          code=$((10#$major * 1000000 + 10#$minor * 1000 + 10#$patch))
+          if (( code < 2 || code > 2100000000 )); then
+            echo 'La versión debe producir un versionCode entre 2 y 2100000000.' >&2
+            exit 1
+          fi
+          echo "SURPIN_VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "SURPIN_VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -38,15 +50,29 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - uses: gradle/actions/setup-gradle@v4
       - name: Instalar SDK Android
-        run: sdkmanager 'platforms;android-36'
+        run: sdkmanager 'platforms;android-37.0'
+      - name: Preparar firma
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SURPIN_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/surpin-release.p12"
+          chmod 600 "$RUNNER_TEMP/surpin-release.p12"
       - name: Compilar y verificar
-        run: ./gradlew assembleDebug testDebugUnitTest lintDebug --stacktrace
+        env:
+          SURPIN_KEYSTORE_PATH: ${{ runner.temp }}/surpin-release.p12
+          SURPIN_KEYSTORE_PASSWORD: ${{ secrets.SURPIN_KEYSTORE_PASSWORD }}
+          SURPIN_KEY_ALIAS: ${{ secrets.SURPIN_KEY_ALIAS }}
+        run: ./gradlew assembleDebug assembleRelease testDebugUnitTest lintDebug --stacktrace
       - name: Publicar APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/*.apk Surpin.apk
+          cp app/build/outputs/apk/release/*.apk Surpin.apk
           gh release create "$GITHUB_REF_NAME" Surpin.apk --title "Surpin $GITHUB_REF_NAME" --generate-notes --latest --verify-tag
+      - name: Borrar clave temporal
+        if: always()
+        run: rm -f "$RUNNER_TEMP/surpin-release.p12"
       - name: Guardar informes
         if: always()
         uses: actions/upload-artifact@v4

@@ -7,8 +7,26 @@ plugins {
 }
 android {
     namespace = "cu.surpin.app"
-    compileSdk = 36
-    defaultConfig { applicationId = "cu.surpin.app"; minSdk = 26; targetSdk = 36; versionCode = 1; versionName = "0.1.0" }
+    compileSdk = 37
+    defaultConfig {
+        applicationId = "cu.surpin.app"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = providers.environmentVariable("SURPIN_VERSION_CODE").orNull?.toInt() ?: 1
+        versionName = providers.environmentVariable("SURPIN_VERSION_NAME").orNull ?: "0.1.0"
+    }
+    signingConfigs {
+        create("surpinRelease") {
+            val path = providers.environmentVariable("SURPIN_KEYSTORE_PATH").orNull
+            if (path != null) storeFile = file(path)
+            storePassword = providers.environmentVariable("SURPIN_KEYSTORE_PASSWORD").orNull
+            keyAlias = providers.environmentVariable("SURPIN_KEY_ALIAS").orNull
+            keyPassword = providers.environmentVariable("SURPIN_KEYSTORE_PASSWORD").orNull
+        }
+    }
+    buildTypes {
+        getByName("release") { signingConfig = signingConfigs.getByName("surpinRelease") }
+    }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
