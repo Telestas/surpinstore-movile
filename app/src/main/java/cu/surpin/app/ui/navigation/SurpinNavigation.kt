@@ -20,6 +20,7 @@ import cu.surpin.app.R
 import cu.surpin.app.ui.catalog.CatalogScreen
 import cu.surpin.app.ui.products.ProductsScreen
 import cu.surpin.app.ui.sales.SalesScreen
+import cu.surpin.app.ui.reports.ReportsScreen
 
 private enum class Destination(val route: String, @StringRes val label: Int, val icon: ImageVector) {
     Home("home", R.string.home, Icons.Default.Home), Products("products", R.string.products, Icons.Default.Inventory2),
@@ -34,7 +35,7 @@ private enum class Destination(val route: String, @StringRes val label: Int, val
             icon = { Icon(item.icon, contentDescription = null) }, label = { Text(stringResource(item.label)) })
     } } }) { padding ->
         NavHost(navController = nav, startDestination = Destination.Home.route, modifier = Modifier.padding(padding)) {
-            Destination.entries.forEach { item -> composable(item.route) { when (item) { Destination.Products -> ProductsScreen(); Destination.Sales -> SalesScreen(); else -> DestinationScreen(item, onCatalogs = { nav.navigate("catalogs") }) } } }
+            Destination.entries.forEach { item -> composable(item.route) { when (item) { Destination.Products -> ProductsScreen(); Destination.Sales -> SalesScreen(); Destination.Reports -> ReportsScreen(); else -> DestinationScreen(item, onCatalogs = { nav.navigate("catalogs") }) } } }
             composable("catalogs") { CatalogScreen(onBack = { nav.popBackStack() }) }
         }
     }

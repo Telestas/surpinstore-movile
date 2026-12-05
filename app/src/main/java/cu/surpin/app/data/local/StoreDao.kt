@@ -35,4 +35,25 @@ import kotlinx.coroutines.flow.Flow
     @Insert suspend fun insert(item: SaleItemEntity)
     @Query("UPDATE products SET stock = :stock, updatedAt = :now WHERE id = :id AND isDeleted = 0") suspend fun setStock(id: String, stock: Long, now: Long): Int
     @Query("UPDATE sales SET status = :status, updatedAt = :now WHERE id = :id AND isDeleted = 0") suspend fun setSaleStatus(id: String, status: String, now: Long): Int
+    @Query("SELECT * FROM categories") suspend fun allCategories(): List<CategoryEntity>
+    @Query("SELECT * FROM units") suspend fun allUnits(): List<UnitEntity>
+    @Query("SELECT * FROM containers") suspend fun allContainers(): List<ContainerEntity>
+    @Query("SELECT * FROM products") suspend fun allProducts(): List<ProductEntity>
+    @Query("SELECT * FROM movements") suspend fun allMovements(): List<MovementEntity>
+    @Query("SELECT * FROM sales") suspend fun allSales(): List<SaleEntity>
+    @Query("SELECT * FROM sale_items") suspend fun allSaleItems(): List<SaleItemEntity>
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE) suspend fun insertCategories(rows: List<CategoryEntity>)
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE) suspend fun insertUnits(rows: List<UnitEntity>)
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE) suspend fun insertContainers(rows: List<ContainerEntity>)
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE) suspend fun insertProducts(rows: List<ProductEntity>)
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE) suspend fun insertMovements(rows: List<MovementEntity>)
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE) suspend fun insertSales(rows: List<SaleEntity>)
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE) suspend fun insertSaleItems(rows: List<SaleItemEntity>)
+    @Query("DELETE FROM sale_items") suspend fun clearSaleItems()
+    @Query("DELETE FROM movements") suspend fun clearMovements()
+    @Query("DELETE FROM sales") suspend fun clearSales()
+    @Query("DELETE FROM products") suspend fun clearProducts()
+    @Query("DELETE FROM containers") suspend fun clearContainers()
+    @Query("DELETE FROM units") suspend fun clearUnits()
+    @Query("DELETE FROM categories") suspend fun clearCategories()
 }
