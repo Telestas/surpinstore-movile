@@ -90,7 +90,7 @@ import java.util.Date
         Button(onClick = onSave, enabled = duplicate == null, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.save)) }
     }
 }
-@Composable private fun NumberField(value: String, change: (String) -> Unit, label: Int) { OutlinedTextField(value, change, label = { Text(stringResource(label)) }, singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal)) }
+@Composable private fun NumberField(value: String, change: (String) -> Unit, label: Int, signed: Boolean = false) { OutlinedTextField(value, change, label = { Text(stringResource(label)) }, singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = if (signed) androidx.compose.ui.text.input.KeyboardType.Text else androidx.compose.ui.text.input.KeyboardType.Decimal)) }
 @Composable private fun ProductPhoto(path: String?, modifier: Modifier = Modifier.size(120.dp)) { val bitmap = remember(path) { path?.let { BitmapFactory.decodeFile(it)?.asImageBitmap() } }; if (bitmap != null) Image(bitmap, contentDescription = stringResource(R.string.photo_description), modifier = modifier) else Box(modifier) { Text(stringResource(R.string.no_photo), style = MaterialTheme.typography.bodySmall) } }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun Selector(label: String, value: String, values: List<Pair<String, String>>, onSelect: (String) -> Unit) {
@@ -104,7 +104,7 @@ import java.util.Date
     var amount by remember { mutableStateOf("") }; var reason by remember { mutableStateOf("") }; var type by remember { mutableStateOf(MovementType.ENTRY) }
     AlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.adjust_stock)) }, text = { Column(Modifier.verticalScroll(rememberScrollState())) {
         Selector(stringResource(R.string.adjust_stock), type.name, listOf(MovementType.ENTRY.name to stringResource(R.string.entry), MovementType.LOSS.name to stringResource(R.string.loss), MovementType.ADJUSTMENT.name to stringResource(R.string.adjustment))) { type = MovementType.valueOf(it) }
-        NumberField(amount, { amount = it }, R.string.quantity); Text(stringResource(R.string.stock_amount_hint), style = MaterialTheme.typography.bodySmall)
+        NumberField(amount, { amount = it }, R.string.quantity, signed = type == MovementType.ADJUSTMENT); Text(stringResource(R.string.stock_amount_hint), style = MaterialTheme.typography.bodySmall)
         OutlinedTextField(reason, { reason = it }, label = { Text(stringResource(R.string.reason)) }); if (invalid) Text(stringResource(R.string.invalid_product), color = MaterialTheme.colorScheme.error)
     } }, confirmButton = { TextButton(onClick = { onConfirm(amount, type, reason) }) { Text(stringResource(R.string.save)) } }, dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } })
 }
