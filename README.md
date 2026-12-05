@@ -4,7 +4,7 @@ Aplicación Android nativa para inventario y ventas, diseñada para funcionar si
 
 ## Compilación
 
-Se requiere JDK 17 compatible con Gradle, Android SDK 37 y acceso a los repositorios de Gradle la primera vez. Configura `ANDROID_HOME` o `local.properties` (no se versiona). Ejecuta `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` y `./gradlew lintDebug`. El APK se genera en `app/build/outputs/apk/debug/`.
+Se requiere JDK 17 compatible con Gradle, Android SDK 36 y acceso a los repositorios de Gradle la primera vez. Configura `ANDROID_HOME` o `local.properties` (no se versiona). Ejecuta `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` y `./gradlew lintDebug`. El APK se genera en `app/build/outputs/apk/debug/`. GitHub Actions ejecuta estas comprobaciones y publica el APK de depuración como artefacto.
 
 ## Estructura y próximas etapas
 
@@ -12,7 +12,7 @@ El paquete `cu.surpin.app` contiene la aplicación Hilt, la actividad y `ui/navi
 
 ## Identidad y decisiones
 
-Se usan azul `#073B8C`, rojo `#E52432`, fondo `#F4F8FC`, tinta `#14243A` y blanco, tomados de `branding/`. Geist se incluye localmente para la interfaz; el logo Surpin proviene del PNG de marca y su símbolo se usa en el icono y splash. El tema claro sigue el frontend. El rojo se usa como color de error tal como define el frontend; éxito y advertencia se definirán cuando se necesiten. Identificador provisional: `cu.surpin.app`. No hay conexión ni permisos de internet.
+Se usan azul `#073B8C`, rojo `#E52432`, fondo `#F4F8FC`, tinta `#14243A` y blanco, tomados de `branding/`. Geist se incluye localmente para la interfaz; el logo Surpin proviene del PNG de marca y su símbolo se usa en el icono y splash. El tema claro sigue el frontend. El rojo se usa como color de error tal como define el frontend; éxito y advertencia se definirán cuando se necesiten. Identificador provisional: `cu.surpin.app`. No hay conexión ni permisos de internet. Se usa SDK 36 provisionalmente porque el administrador de SDK de CI no encontró `platforms;android-37`; actualizarlo cuando esté disponible.
 
 ## Sincronización futura
 
