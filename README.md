@@ -1,6 +1,6 @@
 # Surpin para Android
 
-Aplicación Android nativa para inventario y ventas, diseñada para funcionar sin conexión. La etapa 1 contiene la base, la navegación y el tema; las pantallas de productos, ventas, reportes y ajustes son marcadores de posición.
+Aplicación Android nativa para inventario y ventas, diseñada para funcionar sin conexión. La base local de la etapa 2 incluye Room, ajustes en DataStore y repositorios; las pantallas de productos, ventas, reportes y ajustes siguen siendo marcadores de posición.
 
 ## Compilación
 
@@ -16,7 +16,7 @@ El CI firma el APK de release con una clave estable guardada en secretos de GitH
 
 ## Estructura y próximas etapas
 
-El paquete `cu.surpin.app` contiene la aplicación Hilt, la actividad y `ui/navigation` y `ui/theme`. Las siguientes etapas añadirán `data` (Room y repositorios), `domain` (modelos, interfaces y casos de uso), `di` y pantallas por funcionalidad. Room, DataStore y el escáner se incorporarán cuando se implementen sus funciones.
+El paquete `cu.surpin.app` contiene la aplicación Hilt, la actividad y `ui/navigation` y `ui/theme`. `data` contiene Room, DataStore y repositorios locales; `domain` contiene modelos e interfaces; `di` provee dependencias con Hilt. Las siguientes etapas añadirán las pantallas por funcionalidad y el escáner.
 
 ## Identidad y decisiones
 
@@ -24,4 +24,8 @@ Se usan azul `#073B8C`, rojo `#E52432`, fondo `#F4F8FC`, tinta `#14243A` y blanc
 
 ## Sincronización futura
 
-Los repositorios se expondrán mediante interfaces de dominio; todas las entidades usarán UUID, `createdAt`, `updatedAt` y `isDeleted`. Las escrituras de stock y movimientos se harán en transacciones. La sincronización, los conflictos y la autenticación se diseñarán en una etapa posterior; aún no están implementados.
+Los repositorios se exponen mediante interfaces de dominio; las entidades usan UUID, `createdAt`, `updatedAt` y `isDeleted`. Las escrituras de stock y movimientos se hacen en transacciones. La sincronización, los conflictos y la autenticación se diseñarán en una etapa posterior; aún no están implementados.
+
+## Datos locales
+
+Room almacena las cantidades como enteros en milésimas de unidad y los precios como centavos por unidad; los subtotales se redondean al centavo con HALF_UP. Los movimientos guardan una cantidad con signo. El código de barras se normaliza eliminando espacios exteriores y tiene un índice único parcial entre productos activos. Las ventas y sus movimientos se registran o anulan de forma transaccional. Se inicializan unidades y categorías editables. DataStore conserva los ajustes; la tasa de cambio se guarda como decimal en texto. Room y DataStore proporcionan persistencia local; Robolectric y coroutines-test permiten verificar transacciones Room sin un dispositivo. No se configura migración destructiva: las migraciones posteriores deben ser explícitas.
