@@ -4,4 +4,12 @@
     <string name="home_title">Tu almacén, en orden</string><string name="home_description">Inventario y ventas en un solo lugar.</string>
     <string name="coming_soon">Esta sección estará disponible en una próxima etapa.</string>
     <string name="logo_description">Logotipo de Surpin</string>
+    <string name="catalogs">Nomencladores</string>
+    <string name="catalogs_description">Categorías, unidades y contenedores</string>
+    <string name="categories">Categorías</string><string name="units">Unidades</string><string name="containers">Contenedores</string>
+    <string name="add">Agregar</string><string name="edit">Editar</string><string name="delete">Eliminar</string><string name="save">Guardar</string><string name="cancel">Cancelar</string>
+    <string name="name">Nombre</string><string name="abbreviation">Abreviatura</string><string name="container_number">Número</string><string name="supplier">Proveedor (opcional)</string><string name="notes">Notas (opcional)</string><string name="arrival_date">Fecha de llegada (AAAA-MM-DD, opcional)</string>
+    <string name="new_entry">Nuevo registro</string><string name="edit_entry">Editar registro</string><string name="empty_catalog">Aún no hay registros. Agrega uno para comenzar.</string>
+    <string name="delete_title">Eliminar registro</string><string name="delete_confirm">¿Deseas eliminar «%1$s»? Los registros utilizados por productos no se pueden eliminar.</string>
+    <string name="required_fields">Completa los campos obligatorios y comprueba la fecha.</string><string name="catalog_error">No se pudo cargar la información.</string><string name="save_error">No se pudo guardar el registro. Comprueba que no esté en uso.</string><string name="back">Volver</string>
 </resources>

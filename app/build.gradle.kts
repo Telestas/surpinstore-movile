@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation(libs.core.splashscreen)
     implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose)
     kapt(libs.hilt.compiler)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

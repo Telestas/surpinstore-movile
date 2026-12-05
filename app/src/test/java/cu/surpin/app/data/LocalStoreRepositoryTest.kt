@@ -58,4 +58,14 @@ class LocalStoreRepositoryTest {
         assertEquals(1000L, repository.findByBarcode("789")?.stock)
         assertEquals(1, repository.movements(product.id).first().size)
     }
+    @Test fun usedCatalogItemsCannotBeDeleted() = runTest {
+        val product = product("catalogo", 0)
+        repository.createProduct(product)
+        val category = repository.categories().first().first { it.id == product.categoryId }
+        val unit = repository.units().first().first { it.id == product.unitId }
+        try { repository.saveCategory(category.copy(isDeleted = true)); fail("Se eliminó una categoría en uso") } catch (_: IllegalArgumentException) { }
+        try { repository.saveUnit(unit.copy(isDeleted = true)); fail("Se eliminó una unidad en uso") } catch (_: IllegalArgumentException) { }
+        assertTrue(repository.categories().first().any { it.id == category.id })
+        assertTrue(repository.units().first().any { it.id == unit.id })
+    }
 }
